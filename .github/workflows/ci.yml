@@ -82,3 +82,32 @@ jobs:
         run: npx prettier --check "src/app/{core,features,layout}/**/*.{ts,html,css}"
       - name: Build de production
         run: npm run build
+
+  image:
+    name: Image Docker de l'API
+    runs-on: ubuntu-latest
+    needs: backend
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construire l'image de production
+        run: docker build --tag senegalimmo-api:${{ github.sha }} senegalimmo-backend
+
+  deploiement:
+    name: Déploiement (Render et Vercel)
+    runs-on: ubuntu-latest
+    needs: [backend, front, image]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    env:
+      RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: team_m5vIhfF472KTJpxRbR8pYl77
+      VERCEL_PROJECT_ID: prj_jCbv6OLsZjJzBZvUy8H9KRN09feF
+    steps:
+      - uses: actions/checkout@v7
+      - name: Redéployer l'API sur Render
+        if: env.RENDER_DEPLOY_HOOK != ''
+        run: curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK" > /dev/null
+      - name: Déployer le front sur Vercel
+        if: env.VERCEL_TOKEN != ''
+        working-directory: senegalimmo-front
+        run: npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"

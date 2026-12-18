@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // En production, l'API est derrière le proxy de l'hébergeur et celui du front : HTTPS et IP réelle viennent des en-têtes X-Forwarded-*.
+        $middleware->trustProxies(at: '*');
         $middleware->statefulApi();
         $middleware->alias([
             'role' => ExigeRole::class,

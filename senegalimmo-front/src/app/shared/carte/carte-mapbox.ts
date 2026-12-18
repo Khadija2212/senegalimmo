@@ -16,6 +16,8 @@ import { STYLE_CARTE, TEXTES_CARTE } from './style-carte';
 
 const MARGE_CADRAGE = 60;
 const ZOOM_CADRAGE_MAX = 14;
+// Travailleur Mapbox livré tel quel (copié par angular.json) : la minification du build de production le casse.
+const TRAVAILLEUR_MAPBOX = '/mapbox-gl-csp-worker.js';
 
 export interface Repere {
   id: string;
@@ -75,6 +77,7 @@ export class CarteMapbox implements OnDestroy {
   private creer(): void {
     if (!this.jeton) return;
     chargerFeuilleMapbox();
+    mapboxgl.workerUrl = TRAVAILLEUR_MAPBOX;
     this.carte = new mapboxgl.Map({
       accessToken: this.jeton,
       container: this.conteneur().nativeElement,
