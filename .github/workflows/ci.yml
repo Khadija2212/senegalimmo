@@ -82,3 +82,12 @@ jobs:
         run: npx prettier --check "src/app/{core,features,layout}/**/*.{ts,html,css}"
       - name: Build de production
         run: npm run build
+
+  image:
+    name: Image Docker de l'API
+    runs-on: ubuntu-latest
+    needs: backend
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construire l'image de production
+        run: docker build --tag senegalimmo-api:${{ github.sha }} senegalimmo-backend
