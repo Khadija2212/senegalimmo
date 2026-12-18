@@ -49,3 +49,5 @@ Thumbs.db
 # Secrets et fichier généré à partir de .env
 .env
 /src/app/core/config/jetons.ts
+.vercel
+.env*

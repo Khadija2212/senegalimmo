@@ -3,7 +3,7 @@
   "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/browser",
+  "outputDirectory": "dist/senegalimmo-front/browser",
   "rewrites": [
     { "source": "/api/:chemin*", "destination": "https://senegalimmo-api.onrender.com/api/:chemin*" },
     { "source": "/sanctum/:chemin*", "destination": "https://senegalimmo-api.onrender.com/sanctum/:chemin*" },
